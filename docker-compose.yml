@@ -1,0 +1,73 @@
+version: '3'
+
+services:
+    nginx:
+        image: nginx:latest
+        volumes:
+            - ./:/var/www/irina-internship
+            -  ./_docker/nginx/conf.d/:/etc/nginx/conf.d/
+        working_dir: /var/www/irina-internship
+        ports:
+            - "8087:80"
+        container_name: app_nginx
+        depends_on:
+            - app
+        networks:
+            - app-network
+
+    app:
+        build:
+            context: .
+            dockerfile: _docker/app/Dockerfile
+        volumes:
+            - ./:/var/www/irina-internship
+        working_dir: /var/www/irina-internship
+        depends_on:
+            -   db
+        container_name: app_in
+        networks:
+            - app-network
+
+    composer:
+        image: composer:latest
+        container_name: app_composer
+        volumes:
+            - ./:/var/www/irina-internship
+        working_dir: /var/www/irina-internship
+        command: install
+        networks:
+            - app-network
+
+    db:
+        image: mysql:8.0
+        restart: always
+        volumes:
+            - ./tmp/db:/var/lib/mysql
+        environment:
+            MYSQL_DATABASE:  irina_internship_db
+            MYSQL_ROOT_PASSWORD: root
+        ports:
+            - 8187:3306
+        command:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+            - --default-authentication-plugin=mysql_native_password
+        container_name: app_db
+        networks:
+            - app-network
+
+    node:
+        image: node:20
+        container_name: app_node
+        working_dir: /var/www/irina-internship
+        volumes:
+            - ./:/var/www/irina-internship
+        ports:
+            - "5173:5173"
+        command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+        networks:
+            - app-network
+
+networks:
+    app-network:
+        driver: bridge

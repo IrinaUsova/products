@@ -1,0 +1,40 @@
+.product-modal-page {
+    width: 100%;
+
+    .add-container {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 100px;
+
+        img {
+            width: 80%;
+        }
+    }
+    .input-container {
+        display: flex;
+        padding: 10px 0;
+        flex-flow: row wrap;
+
+        .category-product{
+            display: flex;
+            margin: 7px;
+            padding: 2px 8px;
+            background: rgba(137, 147, 161, 0.16);
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+        }
+    }
+    .category-name{
+        border: solid 1px;
+        border-color: #ced4da;
+        border-radius: 0.375rem;
+        margin-bottom: 20px;
+    }
+    .form-select{
+        width: 50%;
+    }
+}
